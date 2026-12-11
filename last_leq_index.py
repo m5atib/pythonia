@@ -1,22 +1,18 @@
 def last_leq_index(nums, limit):
-    length = len(nums)
-    if length == 0 : return -1
-
     left = 0
-    right = length - 1
+    right = len(nums) - 1
+    answer = -1
 
     while left <= right:
         mid = (left + right) // 2
+
         if nums[mid] <= limit:
-            pos = mid
-            while pos <= right and nums[pos] <= limit :
-                pos += 1
-            return pos - 1
-
-        if nums[mid] > limit:
+            answer = mid
             left = mid + 1
+        else:
+            right = mid - 1
 
-    return -1
+    return answer
 
 
 
